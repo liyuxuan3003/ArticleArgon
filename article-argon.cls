@@ -9,11 +9,12 @@
 % -------------------------------- %
 % Load package <kvoptions> : Process key value options
 \RequirePackage{kvoptions}
+% Define kvoptions prefix
 \SetupKeyvalOptions{family=argon,prefix=argon@}
-
+% Define key
 \DeclareStringOption[zh-cn]{language}
 \DeclareBoolOption[false]{indent}
-
+% Process key
 \ProcessKeyvalOptions{argon}
 
 % -------------------------------- %
