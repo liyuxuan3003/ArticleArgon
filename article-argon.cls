@@ -45,7 +45,7 @@
     \setCJKmainfont[AutoFakeSlant]{Noto Serif CJK SC}%
     \setCJKsansfont[AutoFakeSlant]{Noto Sans CJK SC}%
     \setCJKmonofont[AutoFakeBold,AutoFakeSlant]{FandolFang}%
-}%
+}{}%
 
 % -------------------------------- %
 % Load Package <hyperref> : Hyperlinks for ref/cite/toc
