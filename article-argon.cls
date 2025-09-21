@@ -32,6 +32,9 @@
 \ifdefstring{\argon@language}{en-us}%
 {%
     \LoadClass[a4paper]{article}%
+    % Load package <indentfirst>
+    % For indent the first paragraph after section
+    \RequirePackage{indentfirst}
 }{}%
 
 % -------------------------------- %
