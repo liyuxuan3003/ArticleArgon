@@ -7,16 +7,41 @@
 \RequirePackage{xparse} 
 
 % -------------------------------- %
-% Load document class <ctexbook>
+% Load package <kvoptions> : Process key value options
+\RequirePackage{kvoptions}
+\SetupKeyvalOptions{family=argon,prefix=argon@}
+
+\DeclareStringOption[zh-cn]{language}
+\DeclareBoolOption[false]{indent}
+
+\ProcessKeyvalOptions{argon}
+
+% -------------------------------- %
+% Load document class <ctexart> 
+% For language=zh-cn
 % a4paper -> Use A4 Paper (Default: US Letter)
-% raggedbottom -> Allow white space at bottom of page
-\LoadClass[a4paper,raggedbottom]{ctexart}
+\ifdefstring{\argon@language}{zh-cn}%
+{%
+    \LoadClass[a4paper]{ctexart}%
+}{}%
+
+% Load document class <article> 
+% For language=en-us
+% a4paper -> Use A4 Paper (Default: US Letter)
+\ifdefstring{\argon@language}{en-us}%
+{%
+    \LoadClass[a4paper]{article}%
+}{}%
 
 % -------------------------------- %
 % Font Setting
-\setCJKmainfont[AutoFakeSlant]{Noto Serif CJK SC}
-\setCJKsansfont[AutoFakeSlant]{Noto Sans CJK SC}
-\setCJKmonofont[AutoFakeBold,AutoFakeSlant]{FandolFang}
+% For language=zh-cn
+\ifdefstring{\argon@language}{zh-cn}%
+{%
+    \setCJKmainfont[AutoFakeSlant]{Noto Serif CJK SC}%
+    \setCJKsansfont[AutoFakeSlant]{Noto Sans CJK SC}%
+    \setCJKmonofont[AutoFakeBold,AutoFakeSlant]{FandolFang}%
+}%
 
 % -------------------------------- %
 % Load Package <hyperref> : Hyperlinks for ref/cite/toc
@@ -86,19 +111,12 @@
 \RequirePackage{footmisc}
 
 % Disable indent of footnote
-\setlength{\footnotemargin}{0.0pt}
+% For indent=false
+\ifbool{argon@indent}{}{\setlength{\footnotemargin}{0.0pt}}
 
-% -------------------------------- %
 % Disable indent of paragraph
-\setlength{\parindent}{0.0pt}
-
-% Add newpage to \maketitle
-\NewCommandCopy{\maketitleold}{\maketitle}
-\RenewDocumentCommand{\maketitle}{}{\maketitleold\newpage}
-
-% Add newpage to \tableofcontents
-\NewCommandCopy{\tableofcontentsold}{\maketitle}
-\RenewDocumentCommand{\tableofcontents}{}{\tableofcontentsold\newpage}
+% For indent=false
+\ifbool{argon@indent}{}{\setlength{\parindent}{0.0pt}}
 
 % -------------------------------- %
 % Load package <tocbibind> : Add unnumbered section into toc
@@ -107,6 +125,17 @@
 
 % Set the toc depth to subsection
 \setcounter{tocdepth}{2}
+
+% -------------------------------- %
+% Add newpage to \maketitle
+\NewCommandCopy{\maketitleold}{\maketitle}
+\RenewDocumentCommand{\maketitle}{}{\maketitleold\newpage}
+
+% Add newpage to \tableofcontents
+% Parskip should be enable after \tableofcontents
+% Caution: The redefine of \tableofcontents should be after loading tocbibind
+\NewCommandCopy{\tableofcontentsold}{\tableofcontents}
+\RenewDocumentCommand{\tableofcontents}{}{\tableofcontentsold\newpage\setlength{\parskip}{6.0pt}}
 
 % -------------------------------- %
 % Load package <titlesec> : Modify format of section commands
@@ -118,47 +147,35 @@
 % ----------------
 % Modify format of section commands
 
-% % Format of \part
-% \titleformat{\part}[display]
-% {\raggedright\bfseries\fontsize{40}{60}}
-% {\Huge 第\chinese{part}部分\mdseries\hfill\dag\arabic{part}}
-% {0.0em}{\vspace{4pt}\titlerule\vspace{8pt}}
+% Format of \section
+\titleformat{\section}[block]
+{\centering\bfseries\LARGE}
+{\thesection}
+{1.0em}{}
 
-% % Format of \chapter
-% \titleformat{\chapter}[block]
-% {\centering\bfseries\Huge}
-% {\IfAppendix{\appendixname\thechapter}{第\chinese{chapter}章}}
-% {1.0em}{}
+% Format of \subsection
+\titleformat{\subsection}[hang]
+{\bfseries\Large}
+{\thesubsection}
+{1.0em}{}
 
-% % Format of \section
-% \titleformat{\section}[block]
-% {\centering\bfseries\LARGE}
-% {\thesection}
-% {1.0em}{}
+% Format of \subsubsection
+\titleformat{\subsubsection}[hang]
+{\bfseries\large}
+{\thesubsubsection}
+{1.0em}{}
 
-% % Format of \subsection
-% \titleformat{\subsection}[hang]
-% {\bfseries\Large}
-% {\thesubsection}
-% {1.0em}{}
+% Format of \paragraph
+\renewcommand\theparagraph{\arabic{paragraph}}
+\titleformat{\paragraph}[hang]
+{\bfseries\normalsize}
+{\theparagraph.}
+{0.2em}{}
 
-% % Format of \subsubsection
-% \titleformat{\subsubsection}[hang]
-% {\bfseries\large}
-% {\thesubsubsection}
-% {1.0em}{}
-
-% % Format of \paragraph
-% \renewcommand\theparagraph{\arabic{paragraph}}
-% \titleformat{\paragraph}[hang]
-% {\bfseries\normalsize}
-% {\theparagraph.}
-% {0.2em}{}
-
-% % Format of \subparagraph
-% \renewcommand\thesubparagraph{\theparagraph.\arabic{subparagraph}}
-% \titleformat{\subparagraph}[runin]
-% {\bfseries\normalsize}
-% {}
-% {0.0em}{}
-% \titlespacing*{\subparagraph}{0.0em}{0.0pt}{1.0em}
+% Format of \subparagraph
+\renewcommand\thesubparagraph{\theparagraph.\arabic{subparagraph}}
+\titleformat{\subparagraph}[runin]
+{\bfseries\normalsize}
+{}
+{0.0em}{}
+\titlespacing*{\subparagraph}{0.0em}{0.0pt}{1.0em}
