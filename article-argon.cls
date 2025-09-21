@@ -92,29 +92,13 @@
 % Disable indent of paragraph
 \setlength{\parindent}{0.0pt}
 
-% % Define the behaviour after calling \frontmatter
-% \NewCommandCopy\frontmatterold\frontmatter
-% \RenewDocumentCommand{\frontmatter}{}%
-% {%
-%     % Whatever \frontmatter used to do
-%     \frontmatterold%
-%     % Add spaces between pargraphs
-%     \setlength{\parskip}{1.0pt}%
-%     % Set page number style to upper roman (I,II,III,IV)
-%     \pagenumbering{Roman}%
-% }%
+% Add newpage to \maketitle
+\NewCommandCopy{\maketitleold}{\maketitle}
+\RenewDocumentCommand{\maketitle}{}{\maketitleold\newpage}
 
-% % Define the behaviour after calling \mainmatter
-% \NewCommandCopy\mainmatterold\mainmatter
-% \RenewDocumentCommand{\mainmatter}{}%
-% {%
-%     % Whatever \mainmatter used to do
-%     \mainmatterold%
-%     % Add spaces between pargraphs
-%     \setlength{\parskip}{6.0pt}%
-%     % Set page number style to arabic (1,2,3,4)
-%     \pagenumbering{arabic}%
-% }%
+% Add newpage to \tableofcontents
+\NewCommandCopy{\tableofcontentsold}{\maketitle}
+\RenewDocumentCommand{\tableofcontents}{}{\tableofcontentsold\newpage}
 
 % -------------------------------- %
 % Load package <tocbibind> : Add unnumbered section into toc
