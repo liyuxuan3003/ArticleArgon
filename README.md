@@ -28,20 +28,20 @@ ArticleArgon的命名遵守"功能+同首字母元素名"的规则，Argon为第
 
 ## 引入方式
 
-ArticleArgon以Git子模块形式引入项目：
+ArticleArgon以Git子模块形式引入项目
 
 ```bash
 git submodule add git@github.com:liyuxuan3003/ArticleArgon.git article-argon
 ```
 
-在主文件顶层指定输入路径：
+在主文件顶层指定输入路径
 
 ```latex
 \makeatletter\def\input@path{{article-argon}}\makeatother
 ```
 
-使用文档类：
+使用文档类
 
 ```latex
-\documentclass[language=en-us,indent=true]{article-argon}
+\documentclass{article-argon}
 ```
