@@ -21,10 +21,10 @@ ArticleArgon的命名遵守"功能+同首字母元素名"的规则，Argon为第
 
 ## 文档选项
 
-| 选项 | 说明 |
-|------|------|
-| `language=zh-cn` | 语言，可选`zh-cn`或`en-us` |
-| `indent=false` | 首行缩进，可选`true`或`false` |
+| 选项 | 默认值 | 说明 |
+|------|--------|------|
+| `language=` | `zh-cn` | 语言，可选`zh-cn`或`en-us` |
+| `indent=` | `false` | 缩进，可选`true`或`false` |
 
 ## 引入方式
 
