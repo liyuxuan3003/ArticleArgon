@@ -5,6 +5,7 @@ ArticleArgon提供了一个适用于短篇写作的文档类`article-argon`，�
 ArticleArgon的命名遵守"功能+同首字母元素名"的规则，Argon为第18号元素氩（Ar）。
 
 ArticleArgon是LumosLaTeX计划的一部分：https://github.com/liyuxuan3003/LumosLaTeX
+
 若需要完整的模板工程，参见ArticleArgonTemplate：https://github.com/liyuxuan3003/ArticleArgonTemplate
 
 推荐搭配Minimus使用：https://github.com/liyuxuan3003/Minimus
