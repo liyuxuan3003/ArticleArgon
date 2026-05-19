@@ -1,6 +1,6 @@
 # ArticleArgon
 
-ArticleArgon提供了一个适用于中短篇写作的文档类`article-argon`，以Git子模块方式引入，基于`ctexart`和`article`。
+ArticleArgon提供了一个适用于短篇写作的文档类`article-argon`，以Git子模块方式引入，基于`ctexart`和`article`。
 
 ArticleArgon的命名遵守"功能+同首字母元素名"的规则，Argon为第18号元素氩（Ar）。
 
