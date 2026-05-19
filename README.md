@@ -11,12 +11,12 @@ ArticleArgon的命名遵守"功能+同首字母元素名"的规则，Argon为第
 ## 主要特点
 
 - 灵活地在`ctexart`和`article`间进行中英文切换。
-- 使用A4纸，设置3cm统一页边距。
 - 使用Noto Serif、Noto Sans、FandolFang的开源中文字体。
-- `\maketitle`和`\tableofcontents`后自动分页。
-- `\section`使用居中加粗`\LARGE`格式，`\subsection`和`\subsubsection`依次递减。
-- 页眉显示章节名，页脚居中显示页码。
-- 添加段间距，移除段缩进（可通过`indent=true`选项开启）。
+- 使用A4纸并调整默认过大的页边距。
+- 标题页和目录页自成一页。
+- 优化了标题格式和布局。
+- 优化了页眉和页脚。
+- 添加段间距，移除段缩进（可通过选项开启）。
 - 默认加载`hyperref`引入超链接，配置PDF大纲和元数据。
 
 ## 文档选项
